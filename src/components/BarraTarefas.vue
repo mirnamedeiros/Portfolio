@@ -62,7 +62,8 @@ nav a[aria-current] .ico { opacity: 1; }
   nav a .ico { width: 24px; }
 }
 @media (max-width: 860px) {
-  .tarefas { position: static; box-shadow: inset 0 calc(var(--moldura) * -1) 0 var(--sombra); }
+  /* --barra-h é 0 aqui (a barra não fica fixa): a altura vem do conteúdo, senão ele vaza para cima da tela */
+  .tarefas { position: static; height: auto; min-height: 56px; padding-top: 6px; padding-bottom: 10px; box-shadow: inset 0 calc(var(--moldura) * -1) 0 var(--sombra); }
   nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: var(--painel); box-shadow: inset 0 var(--moldura) 0 var(--magenta);
     padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
   ul { justify-content: space-around; }
