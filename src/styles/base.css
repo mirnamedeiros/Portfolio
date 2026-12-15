@@ -1,0 +1,81 @@
+/* Base e componentes compartilhados da identidade. Estilo de cada seção fica no próprio .vue */
+* { box-sizing: border-box; }
+html { background: var(--tubo); scroll-behavior: smooth; scroll-padding-top: calc(var(--barra-h) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; color: var(--rosa); background: var(--tubo); font-family: var(--f-texto); font-size: 23px; line-height: 1.3; }
+a { color: var(--lilas); text-underline-offset: 3px; }
+a:hover { color: var(--rosa); }
+::selection { background: var(--magenta); color: var(--tubo); }
+:focus-visible { outline: var(--u) solid var(--lilas); outline-offset: var(--u); }
+main:focus { outline: none; }
+img { max-width: 100%; display: block; }
+svg.px { image-rendering: pixelated; shape-rendering: crispEdges; display: block; width: 100%; height: auto; }
+h1, h2, h3, h4 { font-family: var(--f-ui); font-weight: normal; margin: 0; line-height: 1.05; }
+p { margin: 0 0 .5em; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+.muted { color: var(--lilas); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: 16px; top: -80px; z-index: 2000; background: var(--magenta); color: var(--tubo); padding: 8px 16px; font-family: var(--f-ui); font-size: 24px; }
+.pular:focus { top: 12px; }
+
+/* ---------- efeito de tela (desligável) */
+.crt::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.3) 0 1px, transparent 1px 3px); }
+.crt::after { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1001;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.5) 100%),
+    repeating-linear-gradient(90deg, rgba(255,40,120,.03) 0 1px, rgba(40,255,160,.015) 1px 2px, rgba(80,60,255,.03) 2px 3px);
+  animation: tremor 6s steps(1) infinite; }
+@keyframes tremor { 0%, 100% { opacity: 1; } 47% { opacity: .9; } 48% { opacity: 1; } }
+
+/* ---------- componentes da identidade */
+.janela { background: var(--magenta); padding: var(--moldura); }
+.barra { display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 4px; color: var(--tubo);
+  font-family: var(--f-ui); font-size: 24px; text-transform: uppercase; letter-spacing: 1px; }
+.barra .bloco { width: 16px; height: 16px; background: var(--tubo); flex: none; }
+.barra .titulo { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.miolo { background: var(--tubo); display: grid; gap: var(--vao); padding: var(--vao); }
+.painel { background: var(--painel); box-shadow: inset 0 0 0 var(--moldura) var(--magenta); padding: 16px; position: relative; }
+.painel.cheio { background: var(--magenta); color: var(--tubo); box-shadow: none; }
+.painel.halftone { background: radial-gradient(var(--violeta-escuro) 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--painel); }
+
+.rotulo { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; background: var(--magenta); color: var(--tubo);
+  font-family: var(--f-ui); font-size: 20px; text-transform: uppercase; letter-spacing: .5px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.rotulo.apagado { background: var(--sombra); color: var(--lilas); }
+.valor { display: inline-flex; align-items: center; min-height: 28px; padding: 0 8px; background: var(--tubo);
+  box-shadow: inset 0 0 0 var(--moldura) var(--magenta); font-family: var(--f-ui); font-size: 22px; }
+
+.botao { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; cursor: pointer; border: 0; text-decoration: none;
+  font-family: var(--f-ui); font-size: 24px; text-transform: uppercase; letter-spacing: .5px;
+  background: var(--magenta); color: var(--tubo); box-shadow: inset calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--magenta-escuro); }
+.botao:hover { background: var(--rosa); color: var(--tubo); }
+.botao:active { box-shadow: inset var(--u) var(--u) 0 var(--magenta-escuro); }
+.botao.sec { background: var(--tubo); color: var(--rosa); box-shadow: inset 0 0 0 var(--moldura) var(--magenta); }
+.botao.sec:hover { background: var(--sombra); }
+.botao.mini { min-height: 40px; font-size: 21px; padding: 0 12px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.tags li { font-family: var(--f-ui); font-size: 19px; text-transform: uppercase; color: var(--lilas); padding: 0 8px; box-shadow: inset 0 0 0 2px var(--violeta-escuro); line-height: 26px; }
+
+.duotom { filter: url(#duotom) contrast(1.05) brightness(.8); }
+.ico { display: inline-block; width: 24px; flex: none; }
+details > summary { cursor: pointer; font-family: var(--f-ui); font-size: 21px; text-transform: uppercase; color: var(--magenta); width: fit-content; min-height: 32px; display: flex; align-items: center; gap: 6px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: '▶'; font-size: 14px; }
+details[open] > summary::before { content: '▼'; }
+details > summary:hover { color: var(--rosa); }
+.feitos { margin-top: 8px; display: grid; gap: 4px; }
+.feitos li { padding-left: 20px; position: relative; }
+.feitos li::before { content: '>'; position: absolute; left: 0; color: var(--magenta); }
+
+/* layout comum das seções */
+main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
+main > section { padding: 72px 0 0; }
+@media (max-width: 860px) {
+  :root { --barra-h: 0px; }
+  html { scroll-padding-top: 16px; }
+  body { font-size: 22px; padding-bottom: 76px; }
+  main > section { padding-top: 56px; }
+}
+@media (max-width: 600px) { main { padding: 0 16px; } }

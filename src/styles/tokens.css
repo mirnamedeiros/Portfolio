@@ -1,0 +1,11 @@
+/* Paleta, fontes e medidas da identidade MirnaOS CRT (docs/identidade-visual.html). */
+:root {
+  --tubo: #0a0710; --painel: #150b18; --sombra: #2b1235; --violeta-escuro: #43207a; --violeta: #6a3bb0;
+  --lilas: #a47ad6; --magenta-escuro: #8a2163; --magenta: #d5408a; --rosa: #e3629f;
+  --u: 4px; --moldura: var(--u); --vao: var(--u);
+  --f-display: 'Pixelify Sans', monospace;  /* só >= 40px */
+  --f-ui: 'Jersey 10', monospace;
+  --f-texto: 'VT323', monospace;
+  --largura: 1180px;
+  --barra-h: 56px;
+}

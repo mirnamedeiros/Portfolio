@@ -1,0 +1,9 @@
+node_modules
+dist
+.vite
+.DS_Store
+.sass-cache
+.idea/copilot.*
+
+# PDFs do currículo: gerados por npm run curriculo
+public/curriculo/
