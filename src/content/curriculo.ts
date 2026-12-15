@@ -217,4 +217,5 @@ export function montarCurriculo(idioma: Idioma): Curriculo {
 }
 
 /** Caminho público do PDF (gerado por scripts/gerar-curriculo.ts antes do build). */
-export const caminhoPdf = (idioma: Idioma) => `/curriculo/${TEXTOS[idioma].arquivo}`;
+// BASE_URL vem do base do vite.config (/Portfolio/)
+export const caminhoPdf = (idioma: Idioma) => `${import.meta.env.BASE_URL}curriculo/${TEXTOS[idioma].arquivo}`;

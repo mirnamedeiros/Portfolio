@@ -29,7 +29,7 @@ describe('currículo', () => {
   });
 
   it('aponta para um PDF por idioma', () => {
-    expect(caminhoPdf('pt')).toBe('/curriculo/Mirna-Medeiros-Curriculo.pdf');
-    expect(caminhoPdf('en')).toBe('/curriculo/Mirna-Medeiros-Resume.pdf');
+    expect(caminhoPdf('pt')).toBe('/Portfolio/curriculo/Mirna-Medeiros-Curriculo.pdf');
+    expect(caminhoPdf('en')).toBe('/Portfolio/curriculo/Mirna-Medeiros-Resume.pdf');
   });
 });

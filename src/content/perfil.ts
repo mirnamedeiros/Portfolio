@@ -13,5 +13,5 @@ export const perfil: Perfil = {
   github: 'https://github.com/mirnamedeiros',
   linkedin: 'https://www.linkedin.com/in/mirna-medeiros',
   lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/2427651320182654',
-  site: 'https://mirnamedeiros.dev',
+  site: 'https://mirnamedeiros.github.io/Portfolio/',
 };
