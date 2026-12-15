@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirna Medeiros · desenvolvedora full stack</title>
+<meta name="description" content="Portfólio de Mirna Medeiros, desenvolvedora full stack em Natal-RN: Java, Spring, PostgreSQL e Vue.js.">
+<meta name="theme-color" content="#0a0710">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="crt">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- filtro duotom invertido da identidade: prints viram tela de fósforo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="duotom" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.89 0.83 0.40 0.04"/>
+      <feFuncG type="table" tableValues="0.38 0.25 0.12 0.03"/>
+      <feFuncB type="table" tableValues="0.62 0.54 0.45 0.06"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<!-- barra de tarefas: no topo no desktop, embaixo (ao alcance do polegar) no celular -->
+<header class="tarefas">
+  <a class="marca" href="#inicio" aria-label="Mirna Medeiros, voltar ao início"><span class="ico" data-icone="olho"></span><span>MIRNA.OS</span></a>
+  <nav aria-label="Seções">
+    <ul>
+      <li><a href="#inicio"><span class="ico" data-icone="documento"></span><span>Início</span></a></li>
+      <li><a href="#experiencia"><span class="ico" data-icone="terminal"></span><span>Experiência</span></a></li>
+      <li><a href="#projetos"><span class="ico" data-icone="pasta"></span><span>Projetos</span></a></li>
+      <li><a href="#habilidades"><span class="ico" data-icone="disquete"></span><span>Habilidades</span></a></li>
+      <li class="so-desktop"><a href="#formacao"><span class="ico" data-icone="capelo"></span><span>Formação</span></a></li>
+      <li><a href="#contato"><span class="ico" data-icone="carta"></span><span>Contato</span></a></li>
+    </ul>
+  </nav>
+  <button class="tubo" type="button" id="tubo" aria-pressed="true" title="Linhas de varredura e vinheta de tela antiga">Efeito tubo: <b>ligado</b></button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- 1. QUEM É -->
+  <section id="inicio" class="abertura" aria-labelledby="titulo-inicio">
+    <div class="apresentacao">
+      <p class="prompt" aria-hidden="true">C:\MIRNA&gt; whoami<span class="cursor"></span></p>
+      <h1 id="titulo-inicio" data-campo="nome"></h1>
+      <p class="cargo"><span data-campo="cargo"></span> <span class="sep" aria-hidden="true">·</span> <span data-campo="local"></span></p>
+      <p class="resumo" data-campo="resumo"></p>
+      <div class="acoes">
+        <a class="botao" href="#projetos"><span aria-hidden="true">▶</span> Ver projetos</a>
+        <a class="botao sec" href="#contato">Falar comigo</a>
+        <a class="botao sec" data-campo-href="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>
+      </div>
+      <dl class="fichas" id="fichas"></dl>
+    </div>
+
+    <div class="janela sobre" aria-label="Aurora e Luna, as gatas da Mirna">
+      <div class="barra"><span class="bloco"></span><span class="titulo">sobre_mim.exe</span><span class="divisas" aria-hidden="true">&lt;&lt;&lt;</span></div>
+      <div class="miolo">
+        <div class="painel halftone palco">
+          <figure class="gata" data-gata="aurora"><div class="arte"></div><figcaption>Aurora</figcaption></figure>
+          <figure class="gata" data-gata="luna"><div class="arte"></div><figcaption>Luna</figcaption></figure>
+        </div>
+        <div class="painel cheio quem" id="quem-fala">A AURORA DIZ:</div>
+        <div class="painel dialogo">
+          <p id="fala" aria-live="polite"></p>
+          <button class="proxima" type="button" id="proxima">Próxima fala <span aria-hidden="true">▼</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EXPERIÊNCIA -->
+  <section id="experiencia" aria-labelledby="titulo-exp">
+    <header class="cabeca">
+      <h2 id="titulo-exp">Experiência</h2>
+      <span class="arquivo-nome" aria-hidden="true">missoes.log</span>
+      <p class="contagem" id="resumo-exp"></p>
+    </header>
+    <ol class="linha-tempo" id="lista-exp"></ol>
+  </section>
+
+  <!-- 3. PROJETOS -->
+  <section id="projetos" aria-labelledby="titulo-proj">
+    <header class="cabeca">
+      <h2 id="titulo-proj">Projetos</h2>
+      <span class="arquivo-nome" aria-hidden="true">C:\MIRNA\PROJETOS\</span>
+    </header>
+    <div class="filtros" role="group" aria-label="Filtrar projetos por área">
+      <button type="button" data-area="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-area="front" aria-pressed="false">Front-end</button>
+      <button type="button" data-area="back" aria-pressed="false">Back-end</button>
+      <button type="button" data-area="design" aria-pressed="false">Design</button>
+      <p class="contagem" id="contagem-proj" aria-live="polite"></p>
+    </div>
+    <ul class="grade-proj" id="lista-proj"></ul>
+    <details class="arquivo" id="arquivo">
+      <summary><span class="ico" data-icone="pasta"></span>arquivo/ <span class="muted">projetos de faculdade e protótipos</span> <span class="qtd" id="qtd-arquivo"></span></summary>
+      <ul class="lista-arquivo" id="lista-arquivo"></ul>
+    </details>
+  </section>
+
+  <!-- 4. HABILIDADES -->
+  <section id="habilidades" aria-labelledby="titulo-hab">
+    <header class="cabeca">
+      <h2 id="titulo-hab">Habilidades</h2>
+      <span class="arquivo-nome" aria-hidden="true">inventario.exe</span>
+      <p class="contagem">Escolha uma tecnologia para ver onde ela foi usada.</p>
+    </header>
+    <div class="inventario">
+      <div class="grupos" id="grupos-hab"></div>
+      <div class="janela detalhe" id="detalhe-hab" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 5. FORMAÇÃO -->
+  <section id="formacao" aria-labelledby="titulo-form">
+    <header class="cabeca">
+      <h2 id="titulo-form">Formação</h2>
+      <span class="arquivo-nome" aria-hidden="true">formacao.txt</span>
+    </header>
+    <ul class="formacao" id="lista-form"></ul>
+  </section>
+
+  <!-- 6. CONTATO -->
+  <section id="contato" aria-labelledby="titulo-cont">
+    <div class="janela contato">
+      <div class="barra"><span class="bloco"></span><span class="titulo">contato.mail</span><span class="divisas" aria-hidden="true">&lt;&lt;&lt;</span></div>
+      <div class="miolo">
+        <div class="painel">
+          <h2 id="titulo-cont">Vamos conversar?</h2>
+          <p>Estou aberta a conversas sobre vagas, projetos e parcerias. O jeito mais rápido é por e-mail.</p>
+          <p class="email"><span class="ico" data-icone="carta"></span><a data-campo="email" data-campo-href="mailto"></a></p>
+          <div class="acoes">
+            <button class="botao" type="button" id="copiar">Copiar e-mail</button>
+            <a class="botao sec" data-campo-href="mailto">Escrever e-mail</a>
+            <a class="botao sec" data-campo-href="github" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span><span class="sr"> (abre em nova aba)</span></a>
+          </div>
+          <p class="aviso" id="aviso-copia" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>MirnaOS v3 · <span data-campo="local"></span> · protótipo</p>
+  <button class="radio" type="button" id="radio" aria-pressed="false">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>forro-lofi.mp3</span>
+    <span class="sr"> (sem áudio no protótipo)</span>
+  </button>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
