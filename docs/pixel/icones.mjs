@@ -1,0 +1,18 @@
+// Ícones 16x16 e mascotes do guia (docs/identidade-visual.html), com a paleta por letra.
+// Gerado a partir do guia; o guia continua sendo a fonte.
+export const CORES = { k: '#0a0710', p: '#150b18', s: '#2b1235', V: '#43207a', v: '#6a3bb0', l: '#a47ad6', d: '#8a2163', m: '#d5408a', r: '#e3629f', G: '#9cc98a', M: '#8d5b52', N: '#5a3532' };  // G/M/N: acentos só das gatas
+
+export const ICONES = {
+  pasta: ['................', '.kkkkkk.........', 'kmmmmmmk........', 'kmrrrrmmkkkkkkk.', 'kmmmmmmmmmmmmmmk', 'kkkkkkkkkkkkkkkk', 'kmrrrrrrrrrrrrmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmdk', 'kddddddddddddddk', 'kkkkkkkkkkkkkkkk'],
+  documento: ['..kkkkkkkkk.....', '..kmmmmmmmkk....', '..kmmmmmmmkrk...', '..kmmmmmmmkkkk..', '..kmkkkkkmmmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkkmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkmmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkkmmk..', '..kmmmmmmmmmmk..', '..kddddddddddk..', '..kkkkkkkkkkkk..'],
+  terminal: ['kkkkkkkkkkkkkkkk', 'kmmmmmmmmmmmmmmk', 'kmkkmmmmmmmkmkmk', 'kmmmmmmmmmmmmmmk', 'kmkkkkkkkkkkkkmk', 'kmkrkkkkkkkkkkmk', 'kmkkrkkkkkkkkkmk', 'kmkrkmmkkkkkkkmk', 'kmkkkkkkkkkkkkmk', 'kmkdddkddddkkkmk', 'kmkkkkkkkkkkkkmk', 'kmmmmmmmmmmmmmmk', 'kkkkkkkkkkkkkkkk'],
+  disquete: ['kkkkkkkkkkkkkk..', 'kmmkllkllkmmmkk.', 'kmmkllkllkmmmmk.', 'kmmkkkkkkkmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmkkkkkkkkkkmmk', 'kmmkllllllllkmmk', 'kmmklVVVVVVlkmmk', 'kmmkllllllllkmmk', 'kmmklVVVVlllkmmk', 'kmmkllllllllkmmk', 'kdddkkkkkkkkdddk', 'kkkkkkkkkkkkkkkk'],
+  carta: ['kkkkkkkkkkkkkkkk', 'kkmmmmmmmmmmmmkk', 'kmkmmmmmmmmmmkmk', 'kmmkmmmmmmmmkmmk', 'kmmmkmmmmmmkmmmk', 'kmmmmkmmmmkmmmmk', 'kmmmmmkrrkmmmmmk', 'kmmmmmmkkmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kddddddddddddddk', 'kkkkkkkkkkkkkkkk'],
+  capelo: ['.......kk.......', '.....kkmmkk.....', '...kkmmmmmmkk...', '.kkmmmmrrmmmmkk.', 'kmmmmmmmmmmmmmmk', '.kkmmmmmmmmmmrk.', '...kkmmmmmmkk.r.', '...kddddddddk.r.', '...kddddddddk.r.', '...kddddddddk.rr', '....kkkkkkkk....'],
+  musica: ['......kkkkkkkkkk', '......kmmmmmmmmk', '......kmkkkkkkmk', '......kmk....kmk', '......kmk....kmk', '......kmk....kmk', '..kkkkkmk.kkkkmk', '.kmrmmmmk.kmrmmk', '.kmmmmmmk.kmmmmk', '.kddmmmdk.kdmmdk', '..kkkkkk...kkkk.'],
+  lixeira: ['.....kkkkk......', '..kkkkmmmkkkk...', '.kmmmmmmmmmmmk..', '.kkkkkkkkkkkkk..', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kdkdkdkdkdk...', '...kkkkkkkkk....'],
+  olho: ['....kkkkkkkk....', '..kkmmmmmmmmkk..', '.kmmmmkkkkmmmmk.', 'kmmmmkkrkkkmmmmk', 'kmmmmkkkmkkmmmmk', 'kmmmmkkkmkkmmmmk', '.kmmmmkkkkmmmmk.', '..kkmmmmmmmmkk..', '....kkkkkkkk....'],
+  aurora: ['...kk...........kk...', '...kdk.........kdk...', '...kddk.......kddk...', '...kmdpkkkkkkkpdmk...', '..kpppppppmpppppppk..', '.kpppppppmmppppppppk.', '.kppppppppmppppppppk.', 'kppGGGGpppmpppGGGGppk', 'kppGrkGpppppppGrkGppk', 'kppGkkGpppppppGkkGppk', 'kpppGGppppkmmmpGGpppk', 'kpdppmmmmmkmmmmmmmdpk', 'kpmmmmmmmkmkmmmmmmmmk', '.kmmmmmmmmmmmmmmmmmk.', '..kmmmmmmmmmmmmmmmk..', '...kkmmmmmmmmmmmkk...', '.....kkkkkkkkkkk.....'],
+  luna: ['...kk...........kk...', '...kdk.........kdk...', '...kddk.......kddk...', '...kddMkkkkkkkMddk...', '..kMMMMNMMrMMNMMMMk..', '.kMMNMMNMNrNMNMMNMMk.', '.kMNNNMMMMrMMMMMMMMk.', 'kMMllllMrrrrrMllllMMk', 'kMMlrklMrrrrrMlrklMMk', 'kMMlkklMrrrrrMlkklMMk', 'krMMllrrrrdrrMMllMMrk', 'kmrrrrrrrrkrrrMMNNMmk', 'krrrrrrrrkrkrrrrrrNNk', '.krrrrrrrrrrrrrrrrrk.', '..krrrrrrrrrrrrrrrk..', '...kkrrrrrrrrrrrkk...', '.....kkkkkkkkkkk.....'],
+  coracao: ['.mm.mm.', 'mrmmmmm', 'mmmmmmm', '.mmmmm.', '..mmm..', '...m...'],
+};

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRNA.EXE · Aurora e Luna com a cabeça da logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --tubo: #0a0710; --painel: #150b18; --sombra: #2b1235; --violeta-escuro: #43207a; --lilas: #a47ad6; --magenta: #d5408a; --rosa: #e3629f; }
+  body { margin: 0; background: var(--tubo); color: var(--rosa); font-family: 'VT323', monospace; font-size: 22px; }
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-family: 'Jersey 10'; font-weight: normal; font-size: 56px; color: var(--magenta); text-transform: uppercase; margin: 0; }
+  h2 { font-family: 'Jersey 10'; font-weight: normal; font-size: 34px; color: var(--magenta); text-transform: uppercase; margin: 32px 0 8px; }
+  .lead { color: var(--lilas); max-width: 820px; }
+  .grade { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .card { background: var(--painel); box-shadow: inset 0 0 0 4px var(--sombra); padding: 18px; display: grid; gap: 10px; }
+  .palco { display: flex; gap: 16px; align-items: end; justify-content: center; min-height: 230px; padding: 20px;
+    background: radial-gradient(var(--violeta-escuro) 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--tubo); }
+  svg { shape-rendering: crispEdges; display: block; }
+  .nome { font-family: 'Jersey 10'; font-size: 26px; text-transform: uppercase; }
+  .nota { color: var(--lilas); font-size: 19px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1>Aurora e Luna</h1>
+  <p class="lead">As atuais (à esquerda) e as mesmas gatas desenhadas com a cabeça da logo (à direita): mesmas cores oficiais, olhos verdes em Aurora e azuis em Luna, focinho e faixa da testa claros em Aurora, máscara marrom em Luna com mais marrom embaixo do olho direito.</p>
+  <div id="lista"></div>
+</div>
+<script type="module">
+  import { colorir, CORES_OFICIAIS } from './pixel/mascotes.mjs';
+  import { mascoteRanzinza } from './pixel/ranzinza.mjs';
+  function svg(g, esc) {
+    const w = Math.max(...g.map(l => l.length)), h = g.length; let r = '';
+    g.forEach((l, y) => { let x = 0; while (x < w) { const c = l[x] ?? null; let n = 1; while (x + n < w && (l[x + n] ?? null) === c) n++; if (c) r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`; x += n; } });
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w * esc}" height="${h * esc}">${r}</svg>`;
+  }
+  const NOMES = { aurora: 'Aurora', luna: 'Luna' };
+  document.getElementById('lista').innerHTML = Object.entries(NOMES).map(([id, nome]) => {
+    const atual = colorir(id, CORES_OFICIAIS[id]);
+    const nova = mascoteRanzinza(id);
+    return `<h2>${nome}</h2><div class="grade">
+      <div class="card"><div class="palco">${svg(atual, 8)}${svg(atual, 2)}</div><span class="nome">Atual</span><span class="nota">A que está hoje no site, na janela SOBRE_MIM.</span></div>
+      <div class="card"><div class="palco">${svg(nova, 7)}${svg(nova, 2)}</div><span class="nome">Cabeça da logo</span><span class="nota">Mesmo desenho da logo, com o pelo e as manchas dela.</span></div>
+    </div>`;
+  }).join('');
+</script>
+</body>
+</html>

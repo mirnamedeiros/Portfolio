@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRNA.EXE · opções de logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --tubo: #0a0710; --painel: #150b18; --sombra: #2b1235; --violeta-escuro: #43207a; --lilas: #a47ad6; --magenta: #d5408a; --rosa: #e3629f; }
+  body { margin: 0; background: var(--tubo); color: var(--rosa); font-family: 'VT323', monospace; font-size: 22px; }
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-family: 'Jersey 10'; font-weight: normal; font-size: 56px; color: var(--magenta); text-transform: uppercase; margin: 0; }
+  .lead { color: var(--lilas); max-width: 820px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px; margin-top: 24px; }
+  .card { background: var(--painel); box-shadow: inset 0 0 0 4px var(--sombra); padding: 18px; display: grid; gap: 14px; align-content: start; }
+  .palco { height: 170px; display: grid; place-items: center; background: radial-gradient(var(--violeta-escuro) 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--tubo); }
+  svg { image-rendering: pixelated; shape-rendering: crispEdges; display: block; }
+  .barra { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 14px; background: var(--painel); box-shadow: inset 0 -4px 0 var(--magenta);
+    font-family: 'Jersey 10'; font-size: 28px; color: var(--magenta); }
+  .abas { display: flex; gap: 10px; align-items: center; }
+  .aba { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 8px 8px 0 0; font-family: system-ui; font-size: 13px; }
+  .aba.escura { background: #35363a; color: #eee; } .aba.clara { background: #fff; color: #222; }
+  .id { font-family: 'Jersey 10'; font-size: 30px; color: var(--tubo); background: var(--magenta); padding: 0 8px; width: fit-content; }
+  .nome { font-family: 'Jersey 10'; font-size: 26px; text-transform: uppercase; }
+  .nota { color: var(--lilas); font-size: 19px; }
+  small { color: var(--lilas); font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1>Logo: gata em silhueta</h1>
+  <p class="lead">Duas gatas (espiando e sentada), cada uma em versão vazada, de uma cor só, e com detalhes coloridos. A gravata-borboleta é arredondada e inteira. Cada versão aparece grande, na barra do site e como favicon nas abas do navegador (tema escuro e claro).</p>
+  <div class="grade" id="logos"></div>
+</div>
+<script type="module">
+  import { LOGOS, colorirLogo } from './pixel/logo.mjs';
+  function svg(g, esc) {
+    const h = g.length, w = Math.max(...g.map(l => l.length)); let r = '';
+    g.forEach((l, y) => { let x = 0; while (x < w) { const c = l[x] ?? null; let n = 1; while (x + n < w && (l[x + n] ?? null) === c) n++; if (c) r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`; x += n; } });
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w * esc}" height="${h * esc}">${r}</svg>`;
+  }
+  // favicon: quadrado, centralizado
+  function favicon(g, px) {
+    const w = Math.max(...g.map(l => l.length)), h = g.length, lado = Math.max(w, h);
+    const q = Array.from({ length: lado }, (_, y) => Array.from({ length: lado }, (_, x) => (g[y - Math.floor((lado - h) / 2)] || [])[x - Math.floor((lado - w) / 2)] ?? null));
+    return svg(q, px / lado);
+  }
+  document.getElementById('logos').innerHTML = Object.entries(LOGOS).map(([id, l]) => {
+    const g = colorirLogo(l.grade, '#d5408a', l.olho ?? '#e3629f', l.detalhe);
+    return `<div class="card">
+      <div class="palco">${svg(g, 8)}</div>
+      <div class="barra">${svg(g, 30 / Math.max(...l.grade.map(r => r.length)))}<span>MIRNA.EXE</span></div>
+      <div class="abas"><span class="aba escura">${favicon(g, 16)}Mirna Medeiros</span><span class="aba clara">${favicon(g, 16)}Mirna Medeiros</span></div>
+      <span class="id">${id}</span><span class="nome">${l.nome}</span><span class="nota">${l.nota}</span>
+    </div>`;
+  }).join('');
+</script>
+</body>
+</html>

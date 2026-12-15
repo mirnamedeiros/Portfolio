@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MirnaOS · manchas de Aurora e de Luna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root { --tubo: #0a0710; --painel: #150b18; --sombra: #2b1235; --violeta-escuro: #43207a; --lilas: #a47ad6; --magenta: #d5408a; --rosa: #e3629f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--tubo); color: var(--rosa); font-family: 'VT323', monospace; font-size: 22px; line-height: 1.25; }
+  body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 10;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.32) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.5) 100%); }
+  .pagina { max-width: 1240px; margin: 0 auto; padding: 40px 24px 100px; }
+  h1, h2 { font-family: 'Jersey 10', monospace; font-weight: normal; text-transform: uppercase; margin: 0; color: var(--magenta); }
+  h1 { font-size: 56px; }
+  h2 { font-size: 40px; margin: 48px 0 6px; }
+  .lead { color: var(--lilas); max-width: 860px; }
+  .linha { display: grid; grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); gap: 4px; }
+  .card { background: var(--painel); box-shadow: inset 0 0 0 4px var(--sombra); padding: 18px 16px 16px; display: grid; gap: 10px; align-content: start; }
+  .palcos { display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+  .palco { display: grid; place-items: center; height: 230px; background: radial-gradient(var(--violeta-escuro) 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--tubo); }
+  .palco.claro { background: #d9d4cf; width: 120px; }
+  .palco svg { image-rendering: pixelated; shape-rendering: crispEdges; }
+  .id { font-family: 'Jersey 10', monospace; font-size: 30px; color: var(--tubo); background: var(--magenta); padding: 0 8px; width: fit-content; }
+  .nome { font-family: 'Jersey 10', monospace; font-size: 26px; text-transform: uppercase; }
+  .nota { color: var(--lilas); font-size: 19px; }
+  .legenda { font-size: 17px; color: var(--lilas); display: flex; justify-content: space-between; }
+  .cores { display: flex; gap: 18px; flex-wrap: wrap; margin: 10px 0 0; }
+  .cores span { display: flex; gap: 8px; align-items: center; font-size: 19px; color: var(--lilas); }
+  .cores i { width: 22px; height: 22px; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1>Aurora e Luna: manchas</h1>
+  <p class="lead">Cores fixas na escolha <b>A4 + L4</b>. Mudou: olhos de Aurora em verde e de Luna no lilás (o "azul" da paleta), e marrom na cabeça de Luna. Cada opção aparece grande nas cores do site e, ao lado, pequena nas cores reais, para comparar com as fotos. Para escolher, diga por exemplo "Aurora M1 + Luna M2".</p>
+  <div class="cores">
+    <span><i style="background:#9cc98a"></i>verde (olhos de Aurora)</span>
+    <span><i style="background:#a47ad6"></i>lilás (olhos de Luna)</span>
+    <span><i style="background:#8d5b52"></i>marrom</span>
+    <span><i style="background:#5a3532"></i>marrom-escuro</span>
+  </div>
+
+  <h2>Aurora · frajola</h2>
+  <div class="linha" id="aurora"></div>
+
+  <h2>Luna · ragdoll</h2>
+  <div class="linha" id="luna"></div>
+</div>
+
+<script type="module">
+  import { MANCHAS, CORES_OFICIAIS, VARIANTES, formaCom, colorir } from './pixel/mascotes.mjs';
+
+  function svg(g, escala) {
+    const h = g.length, w = g[0].length;
+    let r = '';
+    g.forEach((l, y) => { let x = 0; while (x < w) { const c = l[x]; let n = 1; while (x + n < w && l[x + n] === c) n++; if (c) r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${c}"/>`; x += n; } });
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w * escala}" height="${h * escala}" role="img">${r}</svg>`;
+  }
+  // cores reais, com o marrom de Luna
+  const natural = {
+    aurora: VARIANTES.aurora.find(v => v.id === 'A5'),
+    luna: { ...VARIANTES.luna.find(v => v.id === 'L5'), cores: { ...VARIANTES.luna.find(v => v.id === 'L5').cores, x: '#a08070', X: '#6e5446' } },
+  };
+
+  for (const nome of ['aurora', 'luna']) {
+    document.getElementById(nome).innerHTML = Object.entries(MANCHAS[nome]).map(([id, m]) => {
+      const f = formaCom(nome, id);
+      return `<div class="card">
+        <div class="palcos">
+          <div class="palco">${svg(colorir(nome, CORES_OFICIAIS[nome], f), 9)}</div>
+          <div class="palco claro">${svg(colorir(nome, natural[nome], f), 4)}</div>
+        </div>
+        <div class="legenda"><span>cores do site</span><span>cores reais</span></div>
+        <span class="id">${id}</span>
+        <span class="nome">${m.nome}</span>
+        <span class="nota">${m.nota}</span>
+      </div>`;
+    }).join('');
+  }
+</script>
+</body>
+</html>

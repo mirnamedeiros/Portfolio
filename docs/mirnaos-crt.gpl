@@ -1,0 +1,13 @@
+GIMP Palette
+Name: MirnaOS CRT
+Columns: 9
+# Paleta oficial do MirnaOS (docs/identidade-visual.html). Importar no Aseprite/Pixelorama/Piskel.
+ 10   7  16	tubo
+ 21  11  24	painel
+ 43  18  53	sombra
+ 67  32 122	violeta-escuro
+106  59 176	violeta
+164 122 214	lilas
+138  33  99	magenta-escuro
+213  64 138	magenta
+227  98 159	rosa

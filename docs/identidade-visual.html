@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIRNA.EXE · identidade visual (CRT)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@500;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  /* =====================================================================
+     TOKENS — fonte única da verdade. Copiar para src/styles/tokens.css.
+     ===================================================================== */
+  :root {
+    /* paleta MirnaOS CRT: 9 cores, nenhuma é branca */
+    --tubo: #0a0710;            /* tela desligada, fundo de tudo */
+    --painel: #150b18;          /* fundo de painel dentro da janela */
+    --sombra: #2b1235;          /* trilhos, áreas apagadas */
+    --violeta-escuro: #43207a;  /* sombreamento, halftone */
+    --violeta: #6a3bb0;         /* painéis de apoio (sem texto pequeno em cima) */
+    --lilas: #a47ad6;           /* texto secundário, painel claro (texto em --tubo) */
+    --magenta-escuro: #8a2163;  /* sombra do magenta, janela inativa */
+    --magenta: #d5408a;         /* cor da marca: molduras, barras de título */
+    --rosa: #e3629f;            /* brilho máximo permitido: texto principal */
+
+    --u: 4px;                   /* unidade: 1 pixel da interface = 4px de tela */
+    --moldura: calc(var(--u) * 1);
+    --vao: calc(var(--u) * 1);  /* espaço preto entre painéis */
+
+    --f-display: 'Pixelify Sans', monospace;   /* títulos, barras, botões */
+    --f-ui: 'Jersey 10', monospace;         /* falas, rótulos grandes, números */
+    --f-texto: 'VT323', monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { background: var(--tubo); }
+  body {
+    margin: 0; color: var(--rosa); background: var(--tubo);
+    font-family: var(--f-texto); font-size: 22px; line-height: 1.3;
+  }
+  a { color: var(--lilas); }
+  ::selection { background: var(--magenta); color: var(--tubo); }
+  :focus-visible { outline: var(--u) solid var(--lilas); outline-offset: var(--u); }
+  .px svg, svg.px { image-rendering: pixelated; shape-rendering: crispEdges; display: block; }
+
+  /* =====================================================================
+     EFEITO CRT — aplicado UMA vez, por cima da página inteira
+     ===================================================================== */
+  .crt::before {      /* linhas de varredura */
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1000;
+    background: repeating-linear-gradient(to bottom, rgba(0,0,0,.32) 0 1px, transparent 1px 3px);
+  }
+  .crt::after {       /* grade de abertura RGB + vinheta do vidro + granulado */
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1001;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%),
+      repeating-linear-gradient(90deg, rgba(255,40,120,.035) 0 1px, rgba(40,255,160,.02) 1px 2px, rgba(80,60,255,.035) 2px 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+    animation: tremor 6s steps(1) infinite;
+  }
+  @keyframes tremor { 0%, 100% { opacity: 1; } 47% { opacity: .92; } 48% { opacity: 1; } }
+  .brilho { text-shadow: 0 0 3px rgba(213, 64, 138, .45); }   /* bloom fraco, nunca neon */
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+  /* =====================================================================
+     COMPONENTES
+     ===================================================================== */
+  /* janela: moldura magenta grossa, barra de título cheia, quinas retas */
+  .janela { background: var(--magenta); padding: var(--moldura); }
+  .janela.inativa { background: var(--magenta-escuro); }
+  .barra {
+    display: flex; align-items: center; gap: calc(var(--u) * 2); height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 1);
+    background: inherit; color: var(--tubo);
+    font-family: var(--f-ui); font-size: 26px; text-transform: uppercase; letter-spacing: 1px;
+  }
+  .barra .bloco { width: calc(var(--u) * 4); height: calc(var(--u) * 4); background: var(--tubo); flex: none; }
+  .barra .titulo { flex: 1; white-space: nowrap; overflow: hidden; }
+  .barra .divisas { display: flex; gap: 2px; }
+  .barra .ctrl { display: flex; gap: calc(var(--u) * 2); }
+  .barra .ctrl button { background: none; border: 0; padding: 0; cursor: pointer; }
+  .miolo { background: var(--tubo); display: grid; gap: var(--vao); padding: var(--vao); }
+
+  /* painel: caixa com moldura de 1u, separada por vão preto */
+  .painel { background: var(--painel); box-shadow: inset 0 0 0 var(--moldura) var(--magenta); padding: calc(var(--u) * 4); position: relative; }
+  .painel.cheio { background: var(--magenta); color: var(--tubo); box-shadow: none; }
+  .painel.claro { background: var(--lilas); color: var(--tubo); box-shadow: none; }
+  .painel.apoio { background: var(--violeta); box-shadow: none; }
+  .painel.halftone { background: radial-gradient(var(--violeta-escuro) 1.2px, transparent 1.6px) 0 0 / 6px 6px, var(--painel); }
+
+  /* caixa de diálogo com o entalhe ▼ */
+  .dialogo { padding-bottom: calc(var(--u) * 6); }
+  .dialogo .entalhe { position: absolute; right: calc(var(--u) * 4); bottom: calc(var(--u) * 2); }
+
+  /* aba de rótulo (como o "BALANCE" do pin) */
+  .rotulo { display: inline-flex; align-items: center; height: calc(var(--u) * 6); padding: 0 calc(var(--u) * 2);
+    background: var(--magenta); color: var(--tubo); font-family: var(--f-ui); font-size: 22px;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+  .valor { display: inline-flex; align-items: center; height: calc(var(--u) * 7); padding: 0 calc(var(--u) * 2);
+    background: var(--tubo); box-shadow: inset 0 0 0 var(--moldura) var(--magenta); font-family: var(--f-ui); font-size: 26px; }
+
+  .botao { display: inline-flex; align-items: center; gap: 8px; height: calc(var(--u) * 9); padding: 0 calc(var(--u) * 4); cursor: pointer; border: 0;
+    font-family: var(--f-ui); font-size: 24px; text-transform: uppercase;
+    background: var(--magenta); color: var(--tubo); box-shadow: inset calc(var(--u) * -1) calc(var(--u) * -1) 0 var(--magenta-escuro); }
+  .botao:hover { background: var(--rosa); }
+  .botao:active { box-shadow: inset var(--u) var(--u) 0 var(--magenta-escuro); }
+  .botao.sec { background: var(--tubo); color: var(--rosa); box-shadow: inset 0 0 0 var(--moldura) var(--magenta); }
+  .botao.sec:hover { background: var(--sombra); }
+  .redondo { width: calc(var(--u) * 10); height: calc(var(--u) * 10); padding: 0; justify-content: center; border-radius: 50%;
+    background: var(--tubo); box-shadow: inset 0 0 0 var(--moldura) var(--magenta), inset 0 0 0 calc(var(--u) * 2) var(--tubo), inset 0 0 0 calc(var(--u) * 5) var(--magenta); }
+
+  .barra-xp { display: flex; gap: 2px; }
+  .barra-xp i { width: calc(var(--u) * 2); height: calc(var(--u) * 4); background: var(--magenta); }
+  .barra-xp i.v { background: var(--sombra); }
+
+  /* foto de projeto em duotom: nunca mostrar print colorido cru */
+  .duotom { filter: url(#duotom) contrast(1.05); }
+
+  /* =====================================================================
+     LAYOUT DO GUIA
+     ===================================================================== */
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 48px 28px 120px; }
+  header.capa { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: end; margin-bottom: 56px; }
+  h1, h2, h3 { font-family: var(--f-ui); font-weight: normal; margin: 0; text-transform: uppercase; line-height: 1; }
+  h1 { font-family: var(--f-display); font-weight: 700; }
+  h1 { font-size: clamp(40px, 6vw, 76px); color: var(--magenta); }
+  h2 { font-size: 40px; color: var(--magenta); margin-bottom: 8px; display: flex; gap: 14px; align-items: center; }
+  h2 small { font-family: var(--f-texto); font-weight: normal; color: var(--lilas); font-size: 22px; text-transform: none; }
+  h3 { font-size: 24px; color: var(--rosa); margin-bottom: 6px; }
+  section { margin-top: 64px; }
+  .num { color: var(--tubo); background: var(--magenta); padding: 0 8px; }
+  p.lead { color: var(--lilas); max-width: 760px; margin: 6px 0 22px; }
+  .grade { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  ul.regras { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 4px; }
+  ul.regras li::before { content: '▶ '; color: var(--magenta); }
+  ul.nao li::before { content: '✕ '; color: var(--magenta-escuro); }
+  .muted { color: var(--lilas); }
+
+  .amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--vao); background: var(--tubo); }
+  .amostra { display: grid; grid-template-rows: 96px auto; box-shadow: inset 0 0 0 var(--moldura) var(--sombra); }
+  .amostra .cor { }
+  .amostra .info { padding: 8px 10px 10px; font-size: 18px; line-height: 1.15; }
+  .amostra b { font-family: var(--f-ui); font-size: 20px; font-weight: normal; color: var(--rosa); display: block; margin-bottom: 4px; }
+  .proporcao { display: flex; height: 28px; margin-top: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 20px; }
+  th, td { text-align: left; padding: 6px 10px; border-bottom: 2px solid var(--sombra); }
+  th { font-family: var(--f-ui); font-size: 20px; font-weight: normal; color: var(--magenta); }
+  .chip { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; box-shadow: inset 0 0 0 2px var(--sombra); }
+
+  .icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: var(--vao); }
+  .icone { background: var(--tubo); box-shadow: inset 0 0 0 2px var(--sombra); display: grid; justify-items: center; align-content: center; gap: 10px; padding: 18px 8px; min-height: 150px; }
+  .icone span { font-family: var(--f-ui); font-size: 20px; color: var(--lilas); text-transform: uppercase; }
+  .dither { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--vao); }
+  .dither div { height: 70px; }
+  .dither small { display: block; font-size: 18px; color: var(--lilas); margin-top: 4px; }
+
+  .tipos .linha { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 2px solid var(--sombra); }
+  .tipos .meta { font-size: 18px; color: var(--lilas); }
+
+  .faz-nao { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) {
+    header.capa { grid-template-columns: 1fr; }
+    .faz-nao { grid-template-columns: 1fr; }
+    .tipos .linha { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="crt">
+
+<!-- filtro duotom INVERTIDO para prints: claro vira tubo, escuro vira rosa (tela de fósforo) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="duotom" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.89 0.83 0.40 0.04"/>
+      <feFuncG type="table" tableValues="0.38 0.25 0.12 0.03"/>
+      <feFuncB type="table" tableValues="0.62 0.54 0.45 0.06"/>
+    </feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="pagina">
+
+  <header class="capa">
+    <div>
+      <div id="marca"></div>
+      <p class="lead" style="margin-top:22px">Guia de identidade visual do portfólio. Tudo aqui vale para o site, para a pixel art e para qualquer peça futura (capa de LinkedIn, currículo, apresentação).</p>
+    </div>
+  </header>
+
+  <!-- 01 CONCEITO -->
+  <section>
+    <h2><span class="num">01</span> conceito <small>um monitor de tubo velho, ligado de madrugada</small></h2>
+    <p class="lead">A tela é escura e o brilho é contido: a cor sai do fósforo, não de uma luz branca. Nada é limpo demais. Tem linhas de varredura, granulado e cantos de vidro. A interface parece um jogo de RPG antigo rodando num sistema operacional esquecido.</p>
+    <div class="grade g3">
+      <div class="painel"><h3>Oráculo (pin 265360603039152285)</h3><p class="muted">Painéis separados por vão preto, moldura magenta grossa, barra de título cheia com bloco preto e divisas ‹‹‹, caixa de diálogo com ▼, corações e aba de rótulo. <b>Daqui saem os formatos das janelas.</b></p></div>
+      <div class="painel"><h3>Force of Will (pin 1023865296559868999)</h3><p class="muted">Tricromia magenta, violeta e preto vista através do vidro do CRT: scanlines visíveis, vinheta e quase nenhum branco. <b>Daqui saem a paleta e o efeito de tela.</b></p></div>
+      <div class="painel halftone"><h3>Game Boy (pin 1023865296559869374)</h3><p class="muted">Monocromia lilás sobre preto texturizado, sprites com pontilhado e retícula, <b>Daqui saem as texturas e a pixel art.</b></p></div>
+    </div>
+  </section>
+
+  <!-- 02 PALETA -->
+  <section>
+    <h2><span class="num">02</span> paleta <small>9 cores, nenhuma branca · arquivo docs/mirnaos-crt.gpl</small></h2>
+    <p class="lead">A cor mais clara é o <b style="color:var(--rosa)">rosa</b>, e ele é só para texto. Fundo é sempre preto de tubo. Proporção de uso na tela: 70% preto, 20% magenta, 10% violeta e lilás.</p>
+    <div class="amostras" id="amostras"></div>
+    <div class="proporcao" aria-label="Proporção de uso: 70% preto, 20% magenta, 10% violeta e lilás">
+      <div style="flex:70; background:var(--tubo); box-shadow: inset 0 0 0 2px var(--sombra)"></div>
+      <div style="flex:20; background:var(--magenta)"></div>
+      <div style="flex:6; background:var(--violeta)"></div>
+      <div style="flex:4; background:var(--lilas)"></div>
+    </div>
+
+    <h3 style="margin-top:28px">Contraste medido (WCAG)</h3>
+    <table>
+      <thead><tr><th>Texto</th><th>Fundo</th><th>Razão</th><th>Uso permitido</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip" style="background:var(--rosa)"></span> rosa</td><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td>6.2 : 1</td><td>Texto corrido, qualquer tamanho</td></tr>
+        <tr><td><span class="chip" style="background:var(--rosa)"></span> rosa</td><td><span class="chip" style="background:var(--painel)"></span> painel</td><td>6.0 : 1</td><td>Texto corrido, qualquer tamanho</td></tr>
+        <tr><td><span class="chip" style="background:var(--lilas)"></span> lilás</td><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td>6.0 : 1</td><td>Texto secundário, metadados</td></tr>
+        <tr><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td><span class="chip" style="background:var(--lilas)"></span> lilás</td><td>6.0 : 1</td><td>Texto em painel claro</td></tr>
+        <tr><td><span class="chip" style="background:var(--magenta)"></span> magenta</td><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td>4.7 : 1</td><td>Títulos, rótulos, links</td></tr>
+        <tr><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td><span class="chip" style="background:var(--magenta)"></span> magenta</td><td>4.7 : 1</td><td>Barra de título, botões</td></tr>
+        <tr><td><span class="chip" style="background:var(--violeta)"></span> violeta</td><td><span class="chip" style="background:var(--tubo)"></span> tubo</td><td>2.7 : 1</td><td><b>Nunca texto.</b> Só preenchimento e decoração</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 03 TIPOGRAFIA -->
+  <section class="tipos">
+    <h2><span class="num">03</span> tipografia <small>todas gratuitas no Google Fonts / Fontsource</small></h2>
+    <div class="linha"><div class="meta">PIXELIFY SANS BOLD<br>só display grande: marca e nome<br>mín. 40px</div><div style="font-family:var(--f-display); font-weight:700; font-size:48px; color:var(--magenta)" class="brilho">MISSÃO ATIVA: AÇÃO!</div></div>
+    <div class="linha"><div class="meta">JERSEY 10<br>barras de título, seções, botões, falas, rótulos, números<br>mín. 20px, sempre MAIÚSCULA</div><div style="font-family:var(--f-ui); font-size:36px; line-height:1">VOCÊ GOSTA DE GATOS? · NÍVEL 05 · XP 072 · CONCLUÍDA</div></div>
+    <div class="linha"><div class="meta">VT323<br>texto corrido, 22px<br>mín. 20px</div><div style="font-size:22px">Desenvolvedora full stack em Natal-RN. Java e Spring de dia, pixel art de madrugada. Acentos: ç ã õ á é í ó ú â ê ô.</div></div>
+    <ul class="regras" style="margin-top:16px">
+      <li>Escala com base 4px: 12 · 16 · 22 · 28 · 36 · 48 · 76.</li>
+      <li>Silkscreen foi testada e descartada: o M dela vira H em tamanho grande. Pixelify abaixo de 40px deixa o C parecido com O.</li>
+      <li>Nada de itálico nem de peso falso: a fonte pixel só tem o que tem.</li>
+      <li>Texto longo só em VT323. Pixelify e Jersey em parágrafo cansam a leitura.</li>
+    </ul>
+  </section>
+
+  <!-- 04 GRADE E FORMATOS -->
+  <section>
+    <h2><span class="num">04</span> grade e formatos <small>unidade = 4px</small></h2>
+    <div class="grade g2">
+      <ul class="regras">
+        <li>Todo tamanho, margem e posição é múltiplo de 4px. Janelas arrastam de 4 em 4.</li>
+        <li>Moldura de janela e painel: 1u (4px). Vão preto entre painéis: 1u.</li>
+        <li>Quinas sempre retas. A única curva é a do vidro do monitor e o botão redondo.</li>
+        <li>Barra de título: 7u de altura, bloco preto 4u à esquerda, título em Jersey 10, divisas e controles à direita.</li>
+        <li>Sombra só dura (deslocada em u), nunca desfocada.</li>
+      </ul>
+      <ul class="regras nao">
+        <li>Sem branco, sem cinza neutro.</li>
+        <li>Sem degradê suave: transição de cor só com pontilhado ou retícula.</li>
+        <li>Sem neon forte nem glow grande. O brilho é de fósforo cansado.</li>
+        <li>Sem border-radius em caixa, sem sombra borrada, sem vidro fosco.</li>
+        <li>Sem print de projeto colorido cru: sempre passa pelo duotom.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 COMPONENTES -->
+  <section>
+    <h2><span class="num">05</span> componentes <small>a janela-modelo, no formato do pin do oráculo</small></h2>
+    <p class="lead">Uma janela é um conjunto de painéis encaixados. O de imagem é o maior, o de fala fica do lado, e os de status ficam embaixo.</p>
+
+    <div class="janela" style="max-width:860px">
+      <div class="barra"><span class="bloco"></span><span class="titulo">MIRNA.EXE — SOBRE_MIM</span><span class="divisas" id="divisas"></span></div>
+      <div class="miolo" style="grid-template-columns: 1.15fr 1fr; grid-template-rows: auto auto 1fr auto;">
+        <div class="painel halftone" style="grid-row: span 3; display:grid; place-items:center; min-height:380px; padding:0">
+          <div style="position:absolute; top:10px; right:12px" class="barra-ctrl" id="ctrl1"></div>
+          <div id="mascote"></div>
+          <div style="position:absolute; left:12px; bottom:12px; display:flex; gap:4px; align-items:end">
+            <span class="rotulo">CLASSE</span>
+          </div>
+          <div style="position:absolute; left:12px; bottom:-14px"></div>
+        </div>
+        <div class="painel claro"><p style="font-family:var(--f-ui); color:var(--tubo); font-size:34px; line-height:1; margin:0">JAVA DE DIA,<br>PIXEL DE<br>MADRUGADA.</p></div>
+        <div class="painel cheio" style="padding:10px 14px"><p style="font-family:var(--f-ui); color:var(--tubo); font-size:28px; line-height:1; margin:0">O GATO DIZ:</p></div>
+        <div class="painel dialogo">
+          <p style="font-family:var(--f-ui); font-size:34px; margin:0; line-height:1" class="brilho">VOCÊ GOSTA<br>DE GATOS?</p>
+          <span class="entalhe" id="entalhe"></span>
+        </div>
+        <div class="painel" style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+          <span class="rotulo">XP</span><span class="barra-xp" id="xp"></span><span class="valor">072</span>
+        </div>
+        <div class="painel" style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+          <span id="vidas" style="display:flex; gap:6px"></span><button class="botao redondo" aria-label="Botão redondo de exemplo"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grade g3" style="margin-top:28px">
+      <div><h3>Botões</h3><div style="display:flex; gap:12px; flex-wrap:wrap"><button class="botao">▶ Ver projetos</button><button class="botao sec">Falar comigo</button></div></div>
+      <div><h3>Rótulo + valor</h3><div style="display:flex; gap:0; align-items:end"><span class="rotulo">SALDO</span><span class="valor">00×</span></div></div>
+      <div><h3>Janela inativa</h3><div class="janela inativa"><div class="barra"><span class="bloco"></span><span class="titulo">MISSOES.LOG</span></div><div class="miolo"><div class="painel" style="box-shadow: inset 0 0 0 4px var(--magenta-escuro)"><span class="muted">Moldura em magenta-escuro.</span></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- 06 ÍCONES -->
+  <section>
+    <h2><span class="num">06</span> ícones <small>16×16, 3 cores no máximo, contorno preto de 1px</small></h2>
+    <p class="lead">O corpo é magenta, a sombra é magenta-escuro e o detalhe único é rosa. Nenhum ícone usa mais de 3 cores além do preto. Sempre ampliado em escala inteira (×3 no desktop, ×2 na barra).</p>
+    <div class="icones" id="icones"></div>
+  </section>
+
+  <!-- 07 PIXEL ART -->
+  <section>
+    <h2><span class="num">07</span> pixel art e textura <small>sombreamento só com pontilhado</small></h2>
+    <div class="grade g2">
+      <div>
+        <h3>Pontilhado (Bayer) magenta → tubo</h3>
+        <div class="dither" id="dither"></div>
+        <ul class="regras" style="margin-top:14px">
+          <li>Mascotes: <b>Aurora</b>, a frajola (preta, risca na testa, focinho branco nos dois lados e maior no direito, olhos verdes) e <b>Luna</b>, a ragdoll (pelo claro, cabeça marrom com risca clara no meio, marrom em volta dos olhos e mais embaixo do olho direito, olhos lilás no lugar do azul). Cabeça chibi 21×17, contorno preto e contorno externo magenta-escuro. Molde em <code>docs/pixel/mascotes.mjs</code> (Aurora M3, Luna M2; cores A4 + L4).</li>
+          <li>Branco não existe na paleta: o branco das gatas vira magenta em Aurora e rosa em Luna. Verde (<b style="color:#9cc98a">#9cc98a</b>), marrom (#8d5b52) e marrom-escuro (#5a3532) são acentos só das gatas e nunca aparecem na interface.</li>
+          <li>Máximo de 4 cores por ilustração, todas da paleta.</li>
+          <li>Retícula de pontos (halftone) em violeta-escuro para áreas grandes, como no Game Boy.</li>
+          <li>Ilustração sempre num painel <i>halftone</i>, nunca solta no fundo.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lua (gerada com pontilhado)</h3>
+        <div class="painel halftone" style="display:grid; place-items:center; padding:24px" id="lua"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 FOTOS -->
+  <section>
+    <h2><span class="num">08</span> fotos e prints de projeto <small>sempre em duotom</small></h2>
+    <div class="grade g2">
+      <div class="painel" style="padding:4px"><img src="../images/swaptales.png" alt="Print do SwapTales, original" style="width:100%; display:block; opacity:.9"><p class="muted" style="margin:8px">Antes: cores do print brigam com a paleta.</p></div>
+      <div class="painel" style="padding:4px"><img src="../images/swaptales.png" alt="Print do SwapTales em duotom" class="duotom" style="width:100%; display:block"><p class="muted" style="margin:8px">Depois: filtro <code>#duotom</code> invertido. O fundo claro do print vira preto de tubo e o conteúdo vira fósforo magenta/rosa, como se o site rodasse no CRT. No hover, a imagem pode mostrar as cores originais por 1 segundo.</p></div>
+    </div>
+  </section>
+
+  <!-- 09 TELA -->
+  <section>
+    <h2><span class="num">09</span> efeito de tela <small>uma camada só, por cima de tudo</small></h2>
+    <div class="grade g2">
+      <ul class="regras">
+        <li><b>Scanlines:</b> 1px preto a 32% a cada 3px.</li>
+        <li><b>Grade RGB:</b> listras verticais de 1px a 2–4% de opacidade.</li>
+        <li><b>Vinheta do vidro:</b> radial, escurece 55% nas bordas.</li>
+        <li><b>Granulado:</b> ruído SVG a 7%.</li>
+        <li><b>Tremor:</b> queda de 8% de brilho por 1 quadro a cada 6s. Desliga com reduzir movimento.</li>
+        <li><b>Bloom:</b> <code>text-shadow 0 0 3px</code> magenta a 45%, só em títulos.</li>
+      </ul>
+      <ul class="regras">
+        <li>Esta página já está com o efeito ligado: é o padrão do site.</li>
+        <li>O site final terá um interruptor "TELA LIMPA" na barra de tarefas para quem prefere sem efeito (fica salvo no navegador).</li>
+        <li>No celular o efeito é mais leve: só scanlines e vinheta.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 VOZ -->
+  <section>
+    <h2><span class="num">10</span> voz <small>sistema antigo com alma de RPG</small></h2>
+    <div class="faz-nao">
+      <div class="painel"><h3>Assim</h3><ul class="regras"><li>MISSÃO ATIVA · CONCLUÍDA</li><li>O GATO DIZ: VOCÊ GOSTA DE GATOS?</li><li>CARREGANDO PROJETOS…</li><li>Rótulos curtos, em maiúscula, como menu de jogo.</li></ul></div>
+      <div class="painel"><h3>Não assim</h3><ul class="regras nao"><li>"Seja bem-vindo ao meu incrível portfólio!"</li><li>Emoji no lugar de ícone.</li><li>Piada que atrapalha a informação: a experiência real vem sempre primeiro.</li></ul></div>
+    </div>
+  </section>
+
+  <p class="muted" style="margin-top:72px">MIRNA.EXE · identidade v1 · paleta em docs/mirnaos-crt.gpl · tokens no topo deste arquivo.</p>
+</div>
+
+<script>
+  // Paleta por letra, para desenhar a pixel art direto no guia
+  const C = { k: '#0a0710', p: '#150b18', s: '#2b1235', V: '#43207a', v: '#6a3bb0', l: '#a47ad6', d: '#8a2163', m: '#d5408a', r: '#e3629f', G: '#9cc98a', M: '#8d5b52', N: '#5a3532' };  // G/M/N: acentos só das gatas
+  const CORES = [
+    ['tubo', 'k', 'fundo de tudo'], ['painel', 'p', 'fundo de painel'], ['sombra', 's', 'trilho, apagado'],
+    ['violeta-escuro', 'V', 'halftone, sombra'], ['violeta', 'v', 'painel de apoio'], ['lilás', 'l', 'texto secundário'],
+    ['magenta-escuro', 'd', 'sombra, inativo'], ['magenta', 'm', 'marca, molduras'], ['rosa', 'r', 'texto, brilho máx.'],
+  ];
+  document.getElementById('amostras').innerHTML = CORES.map(([n, k, u]) =>
+    `<div class="amostra"><div class="cor" style="background:${C[k]}"></div><div class="info"><b>${n.toUpperCase()}</b>${C[k]}<br><span class="muted">${u}</span></div></div>`).join('');
+
+  // desenha uma grade de letras como SVG; contorno=cor adiciona 1px em volta da silhueta
+  function sprite(linhas, escala = 4, contorno = null) {
+    const pad = contorno ? 1 : 0;
+    const w = Math.max(...linhas.map(l => l.length)) + pad * 2, h = linhas.length + pad * 2;
+    const g = Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => (linhas[y - pad] || '')[x - pad] || '.'));
+    if (contorno) {
+      const base = g.map(r => r.slice());
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+        if (base[y][x] === '.' && [[1,0],[-1,0],[0,1],[0,-1]].some(([a, b]) => (base[y + b] || [])[x + a] && base[y + b][x + a] !== '.')) g[y][x] = contorno;
+    }
+    let r = '';
+    g.forEach((linha, y) => { let x = 0; while (x < w) { const c = linha[x]; let n = 1; while (linha[x + n] === c) n++; if (c !== '.') r += `<rect x="${x}" y="${y}" width="${n}" height="1" fill="${C[c]}"/>`; x += n; } });
+    return `<svg class="px" viewBox="0 0 ${w} ${h}" width="${w * escala}" height="${h * escala}" aria-hidden="true">${r}</svg>`;
+  }
+
+  const S = {
+    pasta: ['................', '.kkkkkk.........', 'kmmmmmmk........', 'kmrrrrmmkkkkkkk.', 'kmmmmmmmmmmmmmmk', 'kkkkkkkkkkkkkkkk', 'kmrrrrrrrrrrrrmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmdk', 'kddddddddddddddk', 'kkkkkkkkkkkkkkkk'],
+    documento: ['..kkkkkkkkk.....', '..kmmmmmmmkk....', '..kmmmmmmmkrk...', '..kmmmmmmmkkkk..', '..kmkkkkkmmmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkkmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkmmmk..', '..kmmmmmmmmmmk..', '..kmkkkkkkkmmk..', '..kmmmmmmmmmmk..', '..kddddddddddk..', '..kkkkkkkkkkkk..'],
+    terminal: ['kkkkkkkkkkkkkkkk', 'kmmmmmmmmmmmmmmk', 'kmkkmmmmmmmkmkmk', 'kmmmmmmmmmmmmmmk', 'kmkkkkkkkkkkkkmk', 'kmkrkkkkkkkkkkmk', 'kmkkrkkkkkkkkkmk', 'kmkrkmmkkkkkkkmk', 'kmkkkkkkkkkkkkmk', 'kmkdddkddddkkkmk', 'kmkkkkkkkkkkkkmk', 'kmmmmmmmmmmmmmmk', 'kkkkkkkkkkkkkkkk'],
+    disquete: ['kkkkkkkkkkkkkk..', 'kmmkllkllkmmmkk.', 'kmmkllkllkmmmmk.', 'kmmkkkkkkkmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kmmkkkkkkkkkkmmk', 'kmmkllllllllkmmk', 'kmmklVVVVVVlkmmk', 'kmmkllllllllkmmk', 'kmmklVVVVlllkmmk', 'kmmkllllllllkmmk', 'kdddkkkkkkkkdddk', 'kkkkkkkkkkkkkkkk'],
+    carta: ['kkkkkkkkkkkkkkkk', 'kkmmmmmmmmmmmmkk', 'kmkmmmmmmmmmmkmk', 'kmmkmmmmmmmmkmmk', 'kmmmkmmmmmmkmmmk', 'kmmmmkmmmmkmmmmk', 'kmmmmmkrrkmmmmmk', 'kmmmmmmkkmmmmmmk', 'kmmmmmmmmmmmmmmk', 'kddddddddddddddk', 'kkkkkkkkkkkkkkkk'],
+    capelo: ['.......kk.......', '.....kkmmkk.....', '...kkmmmmmmkk...', '.kkmmmmrrmmmmkk.', 'kmmmmmmmmmmmmmmk', '.kkmmmmmmmmmmrk.', '...kkmmmmmmkk.r.', '...kddddddddk.r.', '...kddddddddk.r.', '...kddddddddk.rr', '....kkkkkkkk....'],
+    musica: ['......kkkkkkkkkk', '......kmmmmmmmmk', '......kmkkkkkkmk', '......kmk....kmk', '......kmk....kmk', '......kmk....kmk', '..kkkkkmk.kkkkmk', '.kmrmmmmk.kmrmmk', '.kmmmmmmk.kmmmmk', '.kddmmmdk.kdmmdk', '..kkkkkk...kkkk.'],
+    lixeira: ['.....kkkkk......', '..kkkkmmmkkkk...', '.kmmmmmmmmmmmk..', '.kkkkkkkkkkkkk..', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kmkmkmkmkmk...', '..kdkdkdkdkdk...', '...kkkkkkkkk....'],
+    olho: ['....kkkkkkkk....', '..kkmmmmmmmmkk..', '.kmmmmkkkkmmmmk.', 'kmmmmkkrkkkmmmmk', 'kmmmmkkkmkkmmmmk', 'kmmmmkkkmkkmmmmk', '.kmmmmkkkkmmmmk.', '..kkmmmmmmmmkk..', '....kkkkkkkk....'],
+    aurora: ['...kk...........kk...', '...kdk.........kdk...', '...kddk.......kddk...', '...kmdpkkkkkkkpdmk...', '..kpppppppmpppppppk..', '.kpppppppmmppppppppk.', '.kppppppppmppppppppk.', 'kppGGGGpppmpppGGGGppk', 'kppGrkGpppppppGrkGppk', 'kppGkkGpppppppGkkGppk', 'kpppGGppppkmmmpGGpppk', 'kpdppmmmmmkmmmmmmmdpk', 'kpmmmmmmmkmkmmmmmmmmk', '.kmmmmmmmmmmmmmmmmmk.', '..kmmmmmmmmmmmmmmmk..', '...kkmmmmmmmmmmmkk...', '.....kkkkkkkkkkk.....'],
+    luna: ['...kk...........kk...', '...kdk.........kdk...', '...kddk.......kddk...', '...kddMkkkkkkkMddk...', '..kMMMMNMMrMMNMMMMk..', '.kMMNMMNMNrNMNMMNMMk.', '.kMNNNMMMMrMMMMMMMMk.', 'kMMllllMrrrrrMllllMMk', 'kMMlrklMrrrrrMlrklMMk', 'kMMlkklMrrrrrMlkklMMk', 'krMMllrrrrdrrMMllMMrk', 'kmrrrrrrrrkrrrMMNNMmk', 'krrrrrrrrkrkrrrrrrNNk', '.krrrrrrrrrrrrrrrrrk.', '..krrrrrrrrrrrrrrrk..', '...kkrrrrrrrrrrrkk...', '.....kkkkkkkkkkk.....'],
+    coracao: ['.mm.mm.', 'mrmmmmm', 'mmmmmmm', '.mmmmm.', '..mmm..', '...m...'],
+  };
+  const NOMES = { pasta: 'projetos/', documento: 'sobre_mim.txt', terminal: 'missoes.log', disquete: 'player.sav', carta: 'contato.mail', capelo: 'formação', musica: 'forro-lofi.mp3', lixeira: 'lixeira', olho: 'marca: olho', aurora: 'aurora', luna: 'luna' };
+const CONTORNO = { aurora: 'd', luna: 'd' };
+  document.getElementById('icones').innerHTML = Object.entries(NOMES).map(([k, n]) =>
+    `<div class="icone">${sprite(S[k], 3, CONTORNO[k] || null)}<span>${n}</span></div>`).join('');
+
+  // controles e divisas da barra de título
+  const G = { min: ['.....', '.....', '.....', '.....', 'kkkkk'], max: ['kkkkk', 'k...k', 'k...k', 'k...k', 'kkkkk'], x: ['k...k', '.k.k.', '..k..', '.k.k.', 'k...k'], div: ['...k', '..k.', '.k..', 'k...', '.k..', '..k.', '...k'] };
+  document.getElementById('divisas').innerHTML = sprite(G.div, 3) + sprite(G.div, 3) + sprite(G.div, 3) + `<span style="width:12px"></span>` + sprite(['kk','kk','kk','kk','kk','kk','kk'], 3);
+  const ctrlRosa = l => l.map(r => r.replaceAll('k', 'm'));
+  document.getElementById('ctrl1').innerHTML = `<div style="display:flex; gap:8px">${sprite(ctrlRosa(G.min), 3)}${sprite(ctrlRosa(G.max), 3)}${sprite(ctrlRosa(G.x), 3)}</div>`;
+  document.getElementById('entalhe').innerHTML = sprite(['mmmmmmm', '.mmmmm.', '..mmm..', '...m...'], 4);
+  document.getElementById('vidas').innerHTML = [1, 1, 1, 1, 0].map(v => sprite(v ? S.coracao : S.coracao.map(r => r.replace(/[mr]/g, 'd')), 4)).join('');
+  document.getElementById('xp').innerHTML = Array.from({ length: 12 }, (_, i) => `<i class="${i < 9 ? '' : 'v'}"></i>`).join('');
+  document.getElementById('mascote').innerHTML = `<div style="display:flex; gap:28px; align-items:end">${sprite(S.aurora, 9, 'd')}${sprite(S.luna, 9, 'd')}</div>`;
+
+  // marca: bloco preto + MIRNA.EXE + divisas, como a barra de título
+  document.getElementById('marca').innerHTML =
+    `<div class="janela" style="display:inline-block"><div class="barra" style="height:auto; padding:10px 14px; gap:16px; font-size:clamp(30px,5vw,64px)"><span class="bloco" style="width:.7em; height:.7em"></span><span>MIRNA.EXE</span><span class="divisas">${sprite(G.div, 6)}${sprite(G.div, 6)}${sprite(G.div, 6)}</span></div></div>`;
+
+  // pontilhado de Bayer 4x4: 0, 25, 50, 75, 100% de magenta
+  const bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+  const padrao = n => Array.from({ length: 4 }, (_, y) => Array.from({ length: 4 }, (_, x) => bayer[y][x] < n ? 'm' : 'k').join(''));
+  document.getElementById('dither').innerHTML = [0, 4, 8, 12, 16].map(n => {
+    const svg = sprite(padrao(n), 1).replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+    return `<div><div style="height:70px; background:url('data:image/svg+xml,${encodeURIComponent(svg)}') 0 0 / 12px 12px; image-rendering:pixelated; box-shadow: inset 0 0 0 2px var(--sombra)"></div><small>${n * 100 / 16}%</small></div>`;
+  }).join('');
+
+  // lua crescente com sombra pontilhada
+  (() => {
+    const N = 28, linhas = [];
+    for (let y = 0; y < N; y++) {
+      let l = '';
+      for (let x = 0; x < N; x++) {
+        const dx = x - 13.5, dy = y - 13.5, dentro = dx * dx + dy * dy <= 13 * 13;
+        const corte = (x - 7) ** 2 + (y - 9) ** 2 <= 11.5 * 11.5;
+        if (!dentro || corte) { l += '.'; continue; }
+        const borda = (x - 7) ** 2 + (y - 9) ** 2 <= 14.5 * 14.5;   // perto do corte: sombra pontilhada
+        const fora = dx * dx + dy * dy >= 11.5 * 11.5;
+        l += borda ? (bayer[y % 4][x % 4] < 8 ? 'd' : 'm') : fora ? 'm' : (bayer[y % 4][x % 4] < 3 ? 'r' : 'm');
+      }
+      linhas.push(l);
+    }
+    document.getElementById('lua').innerHTML = sprite(linhas, 8);
+  })();
+</script>
+</body>
+</html>
